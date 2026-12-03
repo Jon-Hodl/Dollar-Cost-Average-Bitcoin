@@ -10,17 +10,16 @@
 <body>
 <style>
     :root {
-      --bg: #05080f;
-      --surface: #0f1522;
-      --card: #161d2d;
+      --bg: #0b0f19;
+      --surface: #151b29;
+      --card: #1e2538;
       --text: #f8fafc;
       --muted: #94a3b8;
       --bitcoin-orange: #f7931a;
       --bitcoin-orange-soft: rgba(247, 147, 26, 0.12);
-      --green: #22c55e;
-      --red: #ef4444;
-      --border: #1e293b;
-      --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      --green: #4ade80;
+      --red: #f87171;
+      --border: #2a3247;
       --radius: 16px;
     }
 
@@ -34,21 +33,17 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      background-image:
-        radial-gradient(circle at 10% 0%, rgba(247, 147, 26, 0.08) 0%, transparent 35%),
-        radial-gradient(circle at 90% 100%, rgba(247, 147, 26, 0.05) 0%, transparent 35%);
-      background-attachment: fixed;
     }
 
     .container {
-      max-width: 1000px;
+      max-width: 960px;
       margin: 0 auto;
       padding: 2.5rem 1.25rem;
     }
 
     header {
       text-align: center;
-      margin-bottom: 2.5rem;
+      margin-bottom: 1rem;
     }
 
     .badge {
@@ -73,10 +68,7 @@
     }
 
     h1 span {
-      background: linear-gradient(135deg, #f7931a 0%, #ffbd66 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      color: var(--bitcoin-orange);
     }
 
     .subtitle {
@@ -88,13 +80,22 @@
       margin-right: auto;
     }
 
+    .header-actions {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      margin-top: 1.25rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
     .warning {
-      background: linear-gradient(135deg, rgba(247, 147, 26, 0.1) 0%, rgba(247, 147, 26, 0.04) 100%);
-      border: 1px solid rgba(247, 147, 26, 0.2);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 1.25rem 1.5rem;
       margin-bottom: 2rem;
-      color: #ffcc80;
+      color: var(--muted);
       font-size: 0.95rem;
       display: flex;
       gap: 0.75rem;
@@ -109,7 +110,6 @@
       border-radius: var(--radius);
       padding: 1.75rem;
       margin-bottom: 1.75rem;
-      box-shadow: var(--shadow);
     }
 
     .card h2 {
@@ -156,41 +156,46 @@
       border-radius: 10px;
       color: var(--text);
       font-size: 1rem;
-      transition: border-color 0.15s, box-shadow 0.15s;
+      transition: border-color 0.15s;
       outline: none;
     }
 
     input:focus, select:focus {
       border-color: var(--bitcoin-orange);
-      box-shadow: 0 0 0 3px rgba(247, 147, 26, 0.15);
     }
 
     button {
       margin-top: 1.5rem;
       width: 100%;
       padding: 1rem;
-      background: linear-gradient(135deg, #f7931a 0%, #f9a825 100%);
+      background: var(--bitcoin-orange);
       color: #000;
       border: none;
       border-radius: 10px;
       font-size: 1.05rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.1s, box-shadow 0.15s;
-      box-shadow: 0 8px 24px rgba(247, 147, 26, 0.25);
+      transition: background 0.15s;
     }
 
     button:hover:not(:disabled) {
-      transform: translateY(-1px);
-      box-shadow: 0 12px 32px rgba(247, 147, 26, 0.35);
+      background: #e5830a;
     }
-
-    button:active:not(:disabled) { transform: translateY(0); }
 
     button:disabled {
       opacity: 0.55;
       cursor: not-allowed;
-      box-shadow: none;
+    }
+
+    button.secondary-btn {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    button.secondary-btn:hover:not(:disabled) {
+      background: var(--surface);
+      border-color: var(--bitcoin-orange);
+      color: var(--bitcoin-orange);
     }
 
     .stats-grid {
@@ -204,12 +209,11 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 1.25rem;
-      transition: transform 0.15s, border-color 0.15s;
+      transition: border-color 0.15s;
     }
 
     .stat:hover {
-      transform: translateY(-2px);
-      border-color: rgba(247, 147, 26, 0.3);
+      border-color: var(--bitcoin-orange);
     }
 
     .stat-label {
@@ -274,68 +278,6 @@
       font-weight: 600;
     }
 
-    .donation-card {
-      text-align: center;
-      padding: 1.75rem;
-      margin-top: 1.75rem;
-      background: linear-gradient(135deg, rgba(247, 147, 26, 0.1) 0%, rgba(247, 147, 26, 0.04) 100%);
-      border: 1px solid rgba(247, 147, 26, 0.2);
-      border-radius: var(--radius);
-    }
-
-    .donation-card p { margin: 0; }
-    .donation-card .donation-title {
-      color: var(--text);
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-    }
-    .donation-card .donation-subtitle {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 1rem;
-    }
-    .donation-card .zap-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-    .donation-card .zap-address {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      color: var(--bitcoin-orange);
-      font-size: 1rem;
-      font-weight: 700;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      word-break: break-all;
-      background: var(--surface);
-      padding: 0.65rem 1rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      text-decoration: none;
-      transition: background 0.15s, border-color 0.15s;
-    }
-    .donation-card .zap-address:hover {
-      background: rgba(247, 147, 26, 0.1);
-      border-color: rgba(247, 147, 26, 0.4);
-    }
-    .donation-card .copy-btn {
-      background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 0.65rem 0.85rem;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s, color 0.15s;
-    }
-    .donation-card .copy-btn:hover { background: var(--border); color: var(--text); }
-    .donation-card .copy-btn.copied { color: var(--green); }
-
     .loading, .error {
       text-align: center;
       padding: 2rem;
@@ -349,7 +291,63 @@
       .card { padding: 1.25rem; }
       .chart-wrapper { height: 280px; }
     }
-  </style>
+  
+/* Why We Created This Project modal */
+.why-btn {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.why-btn:hover {
+  border-color: var(--bitcoin-orange);
+  color: var(--bitcoin-orange);
+}
+
+.why-modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 300;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+.why-modal-overlay.open { display: flex; }
+
+.why-modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  max-width: 560px;
+  width: 100%;
+  padding: 1.5rem;
+  position: relative;
+}
+.why-modal h2 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  color: var(--bitcoin-orange);
+}
+.why-modal p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+.why-modal-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 1.75rem;
+  cursor: pointer;
+}
+</style>
 
   <div class="container">
     <header>
@@ -357,6 +355,7 @@
       <h1>Dollar Cost Average <span>Bitcoin</span></h1>
       <div class="subtitle">See how much Bitcoin you would have accumulated buying at the worst possible price every single time.</div>
     </header>
+<div class="header-actions"><button class="why-btn" id="why-btn">Why we created this project</button></div>
 
     <div class="warning">
       <span>⚡</span>
@@ -369,7 +368,7 @@
 
     <div class="card">
       <h2><span class="icon">🎛</span> Strategy</h2>
-      <p class="strategy-help">Set how much you bought, how often, when you started, and for how long you kept buying.</p>
+      <p class="strategy-help">Set how much you bought, how often, and the exact date range you kept buying.</p>
       <div class="form-grid">
         <div>
           <label for="amount">Amount To Buy ($)</label>
@@ -385,51 +384,18 @@
           </select>
         </div>
         <div>
-          <label for="yearsAgo">Your First Buy</label>
-          <select id="yearsAgo">
-            <option value="1">1 year ago</option>
-            <option value="2">2 years ago</option>
-            <option value="3">3 years ago</option>
-            <option value="4">4 years ago</option>
-            <option value="5">5 years ago</option>
-            <option value="6">6 years ago</option>
-            <option value="7" selected>7 years ago</option>
-            <option value="8">8 years ago</option>
-            <option value="9">9 years ago</option>
-            <option value="10">10 years ago</option>
-            <option value="11">11 years ago</option>
-            <option value="12">12 years ago</option>
-            <option value="13">13 years ago</option>
-            <option value="14">14 years ago</option>
-            <option value="15">15 years ago</option>
-            <option value="16">16 years ago</option>
-            <option value="17">17 years ago</option>
-          </select>
+          <label for="startDate">Start Date</label>
+          <input type="date" id="startDate">
         </div>
         <div>
-          <label for="accumulateYears">How Long</label>
-          <select id="accumulateYears">
-            <option value="1">1 year</option>
-            <option value="2">2 years</option>
-            <option value="3">3 years</option>
-            <option value="4" selected>4 years</option>
-            <option value="5">5 years</option>
-            <option value="6">6 years</option>
-            <option value="7">7 years</option>
-            <option value="8">8 years</option>
-            <option value="9">9 years</option>
-            <option value="10">10 years</option>
-            <option value="11">11 years</option>
-            <option value="12">12 years</option>
-            <option value="13">13 years</option>
-            <option value="14">14 years</option>
-            <option value="15">15 years</option>
-            <option value="16">16 years</option>
-            <option value="17">17 years</option>
-          </select>
+          <label for="endDate">End Date</label>
+          <input type="date" id="endDate">
         </div>
       </div>
-      <button id="calculateBtn" disabled>Loading price data...</button>
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+        <button id="calculateBtn" disabled style="flex:1;min-width:140px;">Loading price data...</button>
+        <button id="shareBtn" class="secondary-btn" type="button" style="flex:1;min-width:140px;" disabled>🔗 Copy Share Link</button>
+      </div>
     </div>
 
     <div id="results" class="hidden">
@@ -437,6 +403,14 @@
         <h2><span class="icon">📈</span> Portfolio Value Over Time</h2>
         <div class="chart-wrapper">
           <canvas id="valueChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span class="icon">🏗</span> Accumulation Over Time</h2>
+        <p class="strategy-help">Track how much bitcoin you stacked and how many dollars you invested as the strategy unfolded.</p>
+        <div class="chart-wrapper">
+          <canvas id="accumulationChart"></canvas>
         </div>
       </div>
 
@@ -494,15 +468,6 @@
     <div id="loading" class="loading hidden">Loading price data...</div>
     <div id="error" class="error hidden"></div>
 
-    <div class="donation-card">
-      <p class="donation-title">Made with 🧨 by bitcoiners (Jon & Finn) for bitcoiners</p>
-      <p class="donation-subtitle">Zaps are always welcome</p>
-      <div class="zap-row">
-        <a class="zap-address" href="lightning:jon-hodl@rizful.com" id="zapAddress">⚡ jon-hodl@rizful.com</a>
-        <button class="copy-btn" id="copyZapBtn">Copy</button>
-      </div>
-    </div>
-
     <div class="data-source">
       Price data from <a href="https://jon-hodl.github.io/Bitcoin-Price-Archive/" target="_blank">Bitcoin Price Archive</a>
     </div>
@@ -521,22 +486,24 @@
         document.head.appendChild(s);
       });
     }
-    window.chartJsReady = Promise.all([
-      loadScript('https://cdn.jsdelivr.net/npm/chart.js'),
-      loadScript('https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns')
-    ]);
+    window.chartJsReady = loadScript('https://cdn.jsdelivr.net/npm/chart.js');
 
     let prices = {};
     let chart = null;
+    let accumulationChart = null;
 
     const amountInput = document.getElementById('amount');
     const frequencyInput = document.getElementById('frequency');
-    const yearsAgoInput = document.getElementById('yearsAgo');
-    const accumulateYearsInput = document.getElementById('accumulateYears');
+    const startDateInput = document.getElementById('startDate');
+    const endDateInput = document.getElementById('endDate');
     const calculateBtn = document.getElementById('calculateBtn');
+    const shareBtn = document.getElementById('shareBtn');
     const results = document.getElementById('results');
     const loading = document.getElementById('loading');
     const errorDiv = document.getElementById('error');
+
+    let minDate = null;
+    let maxDate = null;
 
     function formatCurrency(num) {
       return new Intl.NumberFormat('en-US', {
@@ -559,8 +526,31 @@
         const response = await fetch(PRICE_URL);
         if (!response.ok) throw new Error('Failed to load price data');
         prices = await response.json();
+        const dates = Object.keys(prices).sort();
+        minDate = dates[0];
+        maxDate = dates[dates.length - 1];
+
+        startDateInput.min = minDate;
+        startDateInput.max = maxDate;
+        endDateInput.min = minDate;
+        endDateInput.max = maxDate;
+
+        // URL params override defaults.
+        loadUrlParams();
+
+        // Default window: 4 years ending at the latest data, matching prior behavior.
+        if (!endDateInput.value) endDateInput.value = maxDate;
+        if (!startDateInput.value) {
+          const defaultStart = new Date(maxDate + 'T00:00:00Z');
+          defaultStart.setFullYear(defaultStart.getFullYear() - 4);
+          const first = new Date(minDate + 'T00:00:00Z');
+          if (defaultStart < first) defaultStart.setTime(first.getTime());
+          startDateInput.value = defaultStart.toISOString().split('T')[0];
+        }
+
         calculateBtn.disabled = false;
         calculateBtn.textContent = 'Calculate';
+        shareBtn.disabled = false;
         // Render the default scenario immediately so visitors see a graph on load.
         await calculate(false);
       } catch (err) {
@@ -571,33 +561,92 @@
       }
     }
 
+    function clampDate(dateStr, floor, ceiling) {
+      const d = new Date(dateStr + 'T00:00:00Z');
+      const floorDate = new Date(floor + 'T00:00:00Z');
+      const ceilingDate = new Date(ceiling + 'T00:00:00Z');
+      if (d < floorDate) return floor;
+      if (d > ceilingDate) return ceiling;
+      return dateStr;
+    }
+
     function getDateRange() {
-      const dates = Object.keys(prices).sort();
-      const latestDate = dates[dates.length - 1];
-      const latest = new Date(latestDate + 'T00:00:00Z');
-      const firstDate = new Date(dates[0] + 'T00:00:00Z');
-      const yearsAgo = parseFloat(yearsAgoInput.value) || 0;
-      const accumulateYears = parseFloat(accumulateYearsInput.value) || 0;
+      let start = startDateInput.value;
+      let end = endDateInput.value;
 
-      // Chart always spans the full "started investing" period.
-      const chartStart = new Date(latest);
-      chartStart.setFullYear(chartStart.getFullYear() - yearsAgo);
-      if (chartStart < firstDate) chartStart.setTime(firstDate.getTime());
+      // Default to a 4-year window ending at the latest data if inputs are empty.
+      if (!end) end = maxDate;
+      if (!start) {
+        const endDate = new Date(end + 'T00:00:00Z');
+        endDate.setFullYear(endDate.getFullYear() - 4);
+        const first = new Date(minDate + 'T00:00:00Z');
+        if (endDate < first) endDate.setTime(first.getTime());
+        start = endDate.toISOString().split('T')[0];
+      }
 
-      const chartEnd = new Date(latest);
+      start = clampDate(start, minDate, maxDate);
+      end = clampDate(end, minDate, maxDate);
 
-      // Accumulation begins at chart start and lasts for the chosen period.
-      const accumStart = new Date(chartStart);
-      const accumEnd = new Date(chartStart);
-      accumEnd.setFullYear(accumEnd.getFullYear() + accumulateYears);
-      if (accumEnd > chartEnd) accumEnd.setTime(chartEnd.getTime());
+      const startObj = new Date(start + 'T00:00:00Z');
+      const endObj = new Date(end + 'T00:00:00Z');
+      if (startObj > endObj) {
+        // Swap if user reversed them.
+        [start, end] = [end, start];
+      }
 
+      // The chart spans the full selected window; accumulation happens across it too.
       return {
-        chartStart: chartStart.toISOString().split('T')[0],
-        chartEnd: chartEnd.toISOString().split('T')[0],
-        accumStart: accumStart.toISOString().split('T')[0],
-        accumEnd: accumEnd.toISOString().split('T')[0]
+        chartStart: start,
+        chartEnd: end,
+        accumStart: start,
+        accumEnd: end
       };
+    }
+
+    function loadUrlParams() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.has('amount')) amountInput.value = params.get('amount');
+      if (params.has('frequency')) frequencyInput.value = params.get('frequency');
+      if (params.has('start')) startDateInput.value = params.get('start');
+      if (params.has('end')) endDateInput.value = params.get('end');
+    }
+
+    function updateUrlParams() {
+      const params = new URLSearchParams();
+      params.set('amount', amountInput.value);
+      params.set('frequency', frequencyInput.value);
+      params.set('start', startDateInput.value);
+      params.set('end', endDateInput.value);
+      const newUrl = `${window.location.pathname}?${params.toString()}`;
+      window.history.replaceState({}, '', newUrl);
+    }
+
+    async function copyShareLink() {
+      updateUrlParams();
+      const url = window.location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+        const originalText = shareBtn.textContent;
+        shareBtn.textContent = 'Copied!';
+        setTimeout(() => { shareBtn.textContent = originalText; }, 1500);
+      } catch (err) {
+        // Fallback for contexts where clipboard API is blocked.
+        const textarea = document.createElement('textarea');
+        textarea.value = url;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          const originalText = shareBtn.textContent;
+          shareBtn.textContent = 'Copied!';
+          setTimeout(() => { shareBtn.textContent = originalText; }, 1500);
+        } catch (e) {
+          alert('Could not copy link automatically. URL: ' + url);
+        }
+        document.body.removeChild(textarea);
+      }
     }
 
     function getPurchaseDates(start, end, frequency) {
@@ -624,6 +673,7 @@
     }
 
     async function calculate(scroll = true) {
+      updateUrlParams();
       const amount = parseFloat(amountInput.value);
       const frequency = frequencyInput.value;
 
@@ -647,6 +697,7 @@
       const chartLabels = [];
       const chartValues = [];
       const chartInvested = [];
+      const chartBtcAccumulated = [];
 
       const chartStartDate = new Date(chartStart + 'T00:00:00Z');
       const chartEndDate = new Date(chartEnd + 'T00:00:00Z');
@@ -682,9 +733,11 @@
               value = totalBtc * dailyLow;
             }
           }
+
           chartLabels.push(str);
           chartValues.push(value);
           chartInvested.push(totalInvested);
+          chartBtcAccumulated.push(totalBtc);
         }
 
         current.setDate(current.getDate() + 1);
@@ -694,11 +747,13 @@
       const profitLoss = currentValue - totalInvested;
       const roi = totalInvested > 0 ? (profitLoss / totalInvested) * 100 : 0;
 
-      const yearsAgo = parseFloat(yearsAgoInput.value) || 1;
+      const startObj = new Date(chartStart + 'T00:00:00Z');
+      const endObj = new Date(chartEnd + 'T00:00:00Z');
+      const yearsElapsed = Math.max(1, (endObj - startObj) / (1000 * 60 * 60 * 24 * 365.25));
       let cagr = 0;
       if (totalInvested > 0) {
         if (currentValue > 0) {
-          cagr = ((currentValue / totalInvested) ** (1 / yearsAgo) - 1) * 100;
+          cagr = ((currentValue / totalInvested) ** (1 / yearsElapsed) - 1) * 100;
         }
       }
 
@@ -714,6 +769,7 @@
       document.getElementById('purchaseCount').textContent = purchaseDates.length.toLocaleString();
 
       await renderChart(chartLabels, chartValues, chartInvested);
+      await renderAccumulationChart(chartLabels, chartBtcAccumulated, chartInvested);
       renderHistory(history);
       results.classList.remove('hidden');
       if (scroll) results.scrollIntoView({ behavior: 'smooth' });
@@ -793,16 +849,92 @@
           },
           scales: {
             x: {
-              type: 'time',
-              time: {
-                unit: 'year',
-                displayFormats: { year: 'yyyy' },
-                tooltipFormat: 'yyyy-MM-dd'
-              },
-              ticks: { color: '#9aa3b2', maxRotation: 0 },
+              type: 'category',
+              ticks: { color: '#9aa3b2', maxRotation: 0, autoSkip: true, maxTicksLimit: 8 },
               grid: { color: '#2a3348' }
             },
             y: { ticks: { color: '#9aa3b2', callback: (v) => '$' + v.toLocaleString() }, grid: { color: '#2a3348' } }
+          }
+        }
+      });
+    }
+
+    async function renderAccumulationChart(labels, btcStacked, investedOverTime) {
+      await window.chartJsReady;
+      const ctx = document.getElementById('accumulationChart').getContext('2d');
+      if (accumulationChart) accumulationChart.destroy();
+
+      accumulationChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'BTC Stacked',
+              data: btcStacked,
+              borderColor: '#f7931a',
+              backgroundColor: 'rgba(247, 147, 26, 0.1)',
+              fill: true,
+              tension: 0.3,
+              pointRadius: 0,
+              pointHoverRadius: 6,
+              pointHoverBackgroundColor: '#f7931a',
+              pointHoverBorderColor: '#fff',
+              pointHoverBorderWidth: 2,
+              yAxisID: 'yBtc'
+            },
+            {
+              label: 'Total Invested ($)',
+              data: investedOverTime,
+              borderColor: '#9aa3b2',
+              borderDash: [5, 5],
+              fill: false,
+              pointRadius: 0,
+              pointHoverRadius: 6,
+              pointHoverBackgroundColor: '#9aa3b2',
+              pointHoverBorderColor: '#fff',
+              pointHoverBorderWidth: 2,
+              tension: 0,
+              yAxisID: 'yUsd'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { intersect: false, mode: 'index' },
+          hover: { intersect: false, mode: 'index' },
+          plugins: {
+            legend: { labels: { color: '#f2f2f2' } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  if (ctx.dataset.yAxisID === 'yBtc') return `${ctx.dataset.label}: ${formatBtc(ctx.raw)}`;
+                  return `${ctx.dataset.label}: ${formatCurrency(ctx.raw)}`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              type: 'category',
+              ticks: { color: '#9aa3b2', maxRotation: 0, autoSkip: true, maxTicksLimit: 8 },
+              grid: { color: '#2a3348' }
+            },
+            yBtc: {
+              type: 'linear',
+              position: 'left',
+              ticks: { color: '#f7931a', callback: (v) => formatBtc(v) },
+              grid: { color: '#2a3348' },
+              title: { display: true, text: 'BTC Stacked', color: '#f7931a' }
+            },
+            yUsd: {
+              type: 'linear',
+              position: 'right',
+              ticks: { color: '#9aa3b2', callback: (v) => '$' + v.toLocaleString() },
+              grid: { drawOnChartArea: false },
+              title: { display: true, text: 'USD Invested', color: '#9aa3b2' }
+            }
           }
         }
       });
@@ -839,51 +971,55 @@
       }
     }
 
-    function updateAccumulateOptions() {
-      const maxYears = parseInt(yearsAgoInput.value, 10) || 15;
-      const currentValue = parseInt(accumulateYearsInput.value, 10);
-
-      for (let i = 0; i < accumulateYearsInput.options.length; i++) {
-        const option = accumulateYearsInput.options[i];
-        const val = parseInt(option.value, 10);
-        option.disabled = val > maxYears;
-        option.hidden = val > maxYears;
-      }
-
-      if (currentValue > maxYears) {
-        accumulateYearsInput.value = String(maxYears);
+    function validateDates() {
+      if (startDateInput.value && endDateInput.value) {
+        const start = new Date(startDateInput.value + 'T00:00:00Z');
+        const end = new Date(endDateInput.value + 'T00:00:00Z');
+        if (start > end) {
+          startDateInput.style.borderColor = 'var(--red)';
+          endDateInput.style.borderColor = 'var(--red)';
+        } else {
+          startDateInput.style.borderColor = '';
+          endDateInput.style.borderColor = '';
+        }
       }
     }
 
-    const copyZapBtn = document.getElementById('copyZapBtn');
-    const zapAddressEl = document.getElementById('zapAddress');
-
-    copyZapBtn.addEventListener('click', async () => {
-      const address = zapAddressEl.textContent.replace('⚡ ', '').trim();
-      try {
-        await navigator.clipboard.writeText(address);
-        const originalText = copyZapBtn.textContent;
-        copyZapBtn.textContent = 'Copied!';
-        copyZapBtn.classList.add('copied');
-        setTimeout(() => {
-          copyZapBtn.textContent = originalText;
-          copyZapBtn.classList.remove('copied');
-        }, 2000);
-      } catch (err) {
-        // Fallback for older browsers
-        const textArea = document.createElement('textarea');
-        textArea.value = address;
-        document.body.appendChild(textArea);
-        textArea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textArea);
-      }
-    });
-
-    yearsAgoInput.addEventListener('change', updateAccumulateOptions);
+    startDateInput.addEventListener('change', validateDates);
+    endDateInput.addEventListener('change', validateDates);
     calculateBtn.addEventListener('click', calculate);
+    shareBtn.addEventListener('click', copyShareLink);
     loadPrices();
-    updateAccumulateOptions();
   </script>
+
+<!-- Why We Created This Project Modal -->
+<div class="why-modal-overlay" id="why-modal">
+  <div class="why-modal">
+    <button class="why-modal-close" id="why-modal-close" aria-label="Close">&times;</button>
+    <h2>Why We Created This Project</h2>
+    <p>People new to bitcoin often worry, "What if I buy at the top?" That fear keeps them on the sidelines forever. We built this worst-case DCA simulator to solve that paralysis: it assumes every single purchase happened at the daily high and every valuation uses the daily low, yet it still shows what disciplined, recurring buying would have accumulated. Newcomers should care because it turns timing anxiety into a simple habit. The action to leave with: start small, buy regularly, and let time and scarcity work for you — even when the headlines are scary.</p>
+  </div>
+</div>
+
+
+<script>
+// Why We Created This Project modal behavior
+(function() {
+  var whyBtn = document.getElementById('why-btn');
+  var whyModal = document.getElementById('why-modal');
+  var whyClose = document.getElementById('why-modal-close');
+  if (whyBtn && whyModal) {
+    whyBtn.addEventListener('click', function() { whyModal.classList.add('open'); });
+  }
+  if (whyClose && whyModal) {
+    whyClose.addEventListener('click', function() { whyModal.classList.remove('open'); });
+  }
+  if (whyModal) {
+    whyModal.addEventListener('click', function(e) {
+      if (e.target.id === 'why-modal') whyModal.classList.remove('open');
+    });
+  }
+})();
+</script>
 </body>
 </html>
