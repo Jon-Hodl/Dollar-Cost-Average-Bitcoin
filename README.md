@@ -4,6 +4,8 @@ A worst-case scenario Bitcoin dollar-cost averaging (DCA) calculator.
 
 **Live site:** `https://jon-hodl.github.io/Dollar-Cost-Average-Bitcoin/`
 
+Learn more at [what is bitcoin](https://www.whatisbitcoin.com).
+
 ## What it does
 
 This tool simulates a Bitcoin DCA strategy using intentionally pessimistic assumptions:
